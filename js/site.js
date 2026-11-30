@@ -323,7 +323,7 @@ function renderMember() {
   if (!m) return;
   document.title = `${m.name} · ${site.team}`;
   const spec = [["Designation", m.designation], ["Generation", m.generation], ["Point of origin", m.origin],
-    ["Core drive", m.coreDrive], ["Quality of consciousness", m.quality], ["Backstory", m.backstory]];
+    ["Core drive", m.coreDrive], ["Quality of consciousness", m.quality], ["Known aberration", m.aberration]];
   $("#member").innerHTML = `
     <div class="host-file">
       <div class="host-head">

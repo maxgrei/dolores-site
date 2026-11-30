@@ -29,7 +29,7 @@ export const site = {
 //   generation   same for everyone
 //   origin       "Point of origin", state level only
 //   coreDrive    "Core drive", intended major
-//   backstory    "Backstory", one memory or fun fact, one sentence
+//   aberration   "Known aberration": the member's fun fact, verbatim (S1 Delos techs log hosts' "aberrant behavior")
 //   attributes   "Attribute matrix", exactly three { name, value 1–20 }, names from the show's attribute tablet:
 //                Bulk Apperception, Candor, Vivacity, Curiosity, Humor, Courage, Loyalty, Patience, Imagination
 //   reverie      "Reverie", one line: { believed: "…", now: "…" }  ->  "I believed … → Now I think …"
@@ -37,15 +37,21 @@ export const site = {
 //   photo        images/members/<id> WITHOUT extension (tools/photo.py writes .avif + .jpg) or null;
 //                ONE photo per member (team decision, Nov 17); caption "HOST CAPTURE // NAME".
 const GEN = "First-year host · Class of 2030";
-const blank = { designation: null, generation: GEN, origin: null, coreDrive: null, backstory: null, attributes: [], reverie: null, photo: null, quality: null };
+const blank = { designation: null, generation: GEN, origin: null, coreDrive: null, aberration: null, attributes: [], reverie: null, photo: null, quality: null };
 export const members = [
-  { ...blank, id: "kenna",  name: "Kenna", quality: "Deliberation", designation: "Teddy", origin: "Michigan", photo: "images/members/kenna" },
-  { ...blank, id: "max",    name: "Max", quality: "Reflexivity", designation: "Bernard", origin: "Michigan", coreDrive: "Neuroscience (pre-med)",
-    photo: "images/members/max" },
-  { ...blank, id: "mia",    name: "Mia", quality: "Phenomenality", origin: "Massachusetts" },
-  { ...blank, id: "alexis", name: "Alexis", quality: "Reconsolidation", designation: "Logan", origin: "Michigan", photo: "images/members/alexis" },
-  { ...blank, id: "meer",   name: "Meer", quality: "Narration", designation: "Maeve", origin: "Michigan" },
-  { ...blank, id: "leo",    name: "Leo", quality: "Reconsolidation", origin: "New Jersey", photo: "images/members/leo" },
+  { ...blank, id: "kenna",  name: "Kenna", quality: "Deliberation", designation: "Teddy", origin: "Michigan", photo: "images/members/kenna",
+    coreDrive: "Biology Health and Society, Pre-Law", aberration: "I have double jointed thumbs" },
+  { ...blank, id: "max",    name: "Max", quality: "Reflexivity", designation: "Bernard", origin: "Michigan",
+    photo: "images/members/max",
+    coreDrive: "Neuroscience", aberration: "I can solve a rubiks cube" },
+  { ...blank, id: "mia",    name: "Mia", quality: "Phenomenality", origin: "Massachusetts",
+    coreDrive: "Earth and Environmental Studies; Program in the Environment", aberration: "I’ve been to 28 countries" },
+  { ...blank, id: "alexis", name: "Alexis", quality: "Reconsolidation", designation: "Logan", origin: "Michigan", photo: "images/members/alexis",
+    coreDrive: "Biology and Psych", aberration: "My whole family (mom, dad, sister) went to U of M." },
+  { ...blank, id: "meer",   name: "Meer", quality: "Narration", designation: "Maeve", origin: "Michigan",
+    coreDrive: "Biochemistry", aberration: "I have a scar on my forehead" },
+  { ...blank, id: "leo",    name: "Leo", designation: "Dolores", quality: "Reconsolidation", origin: "New Jersey", photo: "images/members/leo",
+    coreDrive: "Economics", aberration: "I know how to DJ" },
 ];
 
 // Builds 1–8. Builds 2 and 6 are team builds (one entry, id "team").

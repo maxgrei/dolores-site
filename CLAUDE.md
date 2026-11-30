@@ -146,9 +146,9 @@ Stage files by explicit path (never `git add -A`) and check `git show --stat HEA
 ## Open items: what's needed next
 From the team (Max to send; save verbatim, never retype):
 - Builds 1–5 are complete for all six members (Nov 19). Next: Build 6 (team, due Nov 20), then everyone's 7–8.
-- Designations so far: Max = Bernard, Kenna = Teddy, Alexis = Logan, Meer = Maeve. Mia's pick "Achecheta" (Akecheta)
-  is a Season 2 character, held back pending Max's call.
-- Each member's designation (host alias), origin (state), core drive, backstory, three attributes, reverie, photo
+- Designations so far: Max = Bernard, Kenna = Teddy, Alexis = Logan, Meer = Maeve, Leo = Dolores. Mia: none yet.
+  Majors (core drive) and fun facts (known aberration) are in for everyone (Nov 30).
+- Each member's designation (host alias), origin (state), core drive (= major), known aberration (= fun fact), three attributes, reverie, photo
   (→ `images/members/<id>.avif`, ~640×800, set `photo`), a short intro, and any Reveries.
 - Core positions are filled (Nov 21): five qualities of consciousness, verbatim from Build 6, in `positions`;
   each member's `quality` shows on their profile.
