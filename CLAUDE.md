@@ -146,7 +146,8 @@ Stage files by explicit path (never `git add -A`) and check `git show --stat HEA
 ## Open items: what's needed next
 From the team (Max to send; save verbatim, never retype):
 - Builds 1–5 are complete for all six members (Nov 19). Next: Build 6 (team, due Nov 20), then everyone's 7–8.
-- Designations so far: Max = Bernard, Kenna = Teddy, Alexis = Logan, Meer = Maeve, Leo = Dolores. Mia: none yet.
+- Designations so far: Max = Bernard, Kenna = Teddy, Alexis = Logan, Meer = Maeve, Leo = Dolores, Mia = Akecheta
+  (the one allowed Season 2 exception, see Tech rules). All six photos are in (Dec 7).
   Majors (core drive) and fun facts (known aberration) are in for everyone (Nov 30).
 - Each member's designation (host alias), origin (state), core drive (= major), known aberration (= fun fact), three attributes, reverie, photo
   (→ `images/members/<id>.avif`, ~640×800, set `photo`), a short intro, and any Reveries.
@@ -177,3 +178,4 @@ Built since: sound toggle + ambient piano, humor section, ~600ms "reverie" glitc
   never copy them into the site.)
 - Westworld references are Season 1 only (S1E1–S1E10): episodes, characters, scenes, terms and plot points.
   Nothing from Season 2 or later, even if it would fit.
+  Exception: Mia's designation, Akecheta, is allowed (her choice). Every other Westworld reference stays Season 1 only.
