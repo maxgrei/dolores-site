@@ -45,6 +45,16 @@ const reverieLine = (m) => (m.reverie?.believed && m.reverie?.now
 // One photo per member. No photo -> the placeholder.
 const pic = (src, alt, cls) => `<picture class="${cls}"><source srcset="${href(src)}.avif" type="image/avif">` +
   `<img src="${href(src)}.jpg" width="640" height="800" alt="${alt}" loading="lazy" decoding="async"></picture>`;
+// the member's quality-of-consciousness image (AI-generated, prompted by the member): no caption (team decision),
+// slate hairline, no gold; Analysis Mode gives it the same scan look as the host captures
+const qualityFigure = (m) => !m.qualityImage ? "" : `
+      <section class="host-block quality-block" aria-labelledby="qual-h">
+        <h2 id="qual-h" class="label">Quality of consciousness // ${esc((m.quality || "").toUpperCase())}</h2>
+        <figure class="quality-fig">
+          <div class="quality-frame"><picture><source srcset="${href(m.qualityImage)}.avif" type="image/avif"><img src="${href(m.qualityImage)}.jpg" width="1200" height="800" alt="${esc(m.qualityAlt || "")}" loading="lazy" decoding="async"></picture><span class="cap-scan" aria-hidden="true"></span></div>
+          <p class="quality-credit">AI-generated image · prompted by ${esc(m.name)}</p>
+        </figure>
+      </section>`;
 const portrait = (m, cls = "") => {
   if (!m.photo) return `<div class="portrait is-placeholder ${cls}" role="img" aria-label="Placeholder portrait for ${esc(m.name)}"><span>${esc(m.name[0])}</span><small>PHOTO PENDING</small></div>`;
   const who = esc(m.name.toUpperCase());
@@ -335,6 +345,7 @@ function renderMember() {
         </div>
       </div>
       <dl class="spec-sheet">${spec.map(([k, v]) => `<div><dt>${k}</dt><dd>${field(v)}</dd></div>`).join("")}</dl>
+      ${qualityFigure(m)}
 
       <section class="host-block" aria-labelledby="attr-h">
         <h2 id="attr-h" class="label" data-key="11">Attribute matrix</h2>

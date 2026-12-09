@@ -34,24 +34,32 @@ export const site = {
 //                Bulk Apperception, Candor, Vivacity, Curiosity, Humor, Courage, Loyalty, Patience, Imagination
 //   reverie      "Reverie", one line: { believed: "…", now: "…" }  ->  "I believed … → Now I think …"
 //   quality      the member's quality of consciousness (from Build 6 / `positions`)
+//   qualityImage images/qualities/<id> WITHOUT extension (.avif + .jpg, 1200×800, grayscale): the member's
+//                AI-generated quality-of-consciousness image; qualityAlt = its alt text (checked against the image)
 //   photo        images/members/<id> WITHOUT extension (tools/photo.py writes .avif + .jpg) or null;
 //                ONE photo per member (team decision, Nov 17); caption "HOST CAPTURE // NAME".
 const GEN = "First-year host · Class of 2030";
-const blank = { designation: null, generation: GEN, origin: null, coreDrive: null, aberration: null, attributes: [], reverie: null, photo: null, quality: null };
+const blank = { designation: null, generation: GEN, origin: null, coreDrive: null, aberration: null, attributes: [], reverie: null, photo: null, quality: null, qualityImage: null, qualityAlt: null };
 export const members = [
   { ...blank, id: "kenna",  name: "Kenna", quality: "Deliberation", designation: "Teddy", origin: "Michigan", photo: "images/members/kenna",
-    coreDrive: "Biology Health and Society, Pre-Law", aberration: "I have double jointed thumbs" },
+    coreDrive: "Biology Health and Society, Pre-Law", aberration: "I have double jointed thumbs",
+    qualityImage: "images/qualities/kenna", qualityAlt: "A robed man in a ruined classical courtyard prunes the tangled roots of a bright young tree." },
   { ...blank, id: "max",    name: "Max", quality: "Reflexivity", designation: "Bernard", origin: "Michigan",
     photo: "images/members/max",
-    coreDrive: "Neuroscience", aberration: "I can solve a rubiks cube" },
+    coreDrive: "Neuroscience", aberration: "I can solve a rubiks cube",
+    qualityImage: "images/qualities/max", qualityAlt: "Socrates stops mid-stride in a stone street while his companions hurry on; a faint face above him is tied to his chest by a thread of light, and a puddle reflects his face." },
   { ...blank, id: "mia",    name: "Mia", quality: "Phenomenality", designation: "Akecheta", origin: "Massachusetts", photo: "images/members/mia",
-    coreDrive: "Earth and Environmental Studies; Program in the Environment", aberration: "I’ve been to 28 countries" },
+    coreDrive: "Earth and Environmental Studies; Program in the Environment", aberration: "I’ve been to 28 countries",
+    qualityImage: "images/qualities/mia", qualityAlt: "A burst of light, an eye, a lens, a glowing sphere and two crystal shapes lead in sequence toward a robed figure, flanked by temples, shields and scrolls." },
   { ...blank, id: "alexis", name: "Alexis", quality: "Reconsolidation", designation: "Logan", origin: "Michigan", photo: "images/members/alexis",
-    coreDrive: "Biology and Psych", aberration: "My whole family (mom, dad, sister) went to U of M." },
+    coreDrive: "Biology and Psych", aberration: "My whole family (mom, dad, sister) went to U of M.",
+    qualityImage: "images/qualities/alexis", qualityAlt: "Branching threads of light form an infinity loop that crosses at a bright geometric star, with scrolls and temples on one side and shattered fragments on the other." },
   { ...blank, id: "meer",   name: "Meer", quality: "Narration", designation: "Maeve", origin: "Michigan", photo: "images/members/meer",
-    coreDrive: "Biochemistry", aberration: "I have a scar on my forehead" },
+    coreDrive: "Biochemistry", aberration: "I have a scar on my forehead",
+    qualityImage: "images/qualities/meer", qualityAlt: "Three panels: a man walks a stepping-stone path beneath a sphere of memories, a winged figure guides him by the shoulder, and he sits meditating beneath a radiant circle." },
   { ...blank, id: "leo",    name: "Leo", designation: "Dolores", quality: "Reconsolidation", origin: "New Jersey", photo: "images/members/leo",
-    coreDrive: "Economics", aberration: "I know how to DJ" },
+    coreDrive: "Economics", aberration: "I know how to DJ",
+    qualityImage: "images/qualities/leo", qualityAlt: "A bearded man raises his hand to refuse an offered bag of coins beneath a translucent head filled with memories, while men rest along a winding stair to a temple and a woman beside a serpent reaches for an apple." },
 ];
 
 // Builds 1–8. Builds 2 and 6 are team builds (one entry, id "team").
@@ -397,6 +405,12 @@ export const sources = [
       "Typefaces via Google Fonts, SIL Open Font License: Cormorant Garamond, Newsreader, IBM Plex Mono, GFS Didot.",
       "3D rendering: three.js r170 (MIT License), loaded from jsDelivr. The strings hero, threads, stars and film grain are original code.",
       "Player piano (Essays page): original three.js model built in code, no downloaded assets; proportions from Smithsonian and Ingenium records of early-1900s upright player pianos. The roll is generated from our build data.",
+      "Quality of consciousness image, Kenna: AI-generated, prompted by Kenna. Converted to grayscale by the team.",
+      "Quality of consciousness image, Max: AI-generated, prompted by Max. Converted to grayscale by the team.",
+      "Quality of consciousness image, Mia: AI-generated, prompted by Mia. Converted to grayscale by the team.",
+      "Quality of consciousness image, Alexis: AI-generated, prompted by Alexis. Converted to grayscale by the team.",
+      "Quality of consciousness image, Meer: AI-generated, prompted by Meer. Converted to grayscale by the team.",
+      "Quality of consciousness image, Leo: AI-generated, prompted by Leo. Converted to grayscale by the team.",
       "Member photos: the members’ own, processed with tools/photo.py (grayscale, metadata removed). Pig drawings (404 page, Boxmakers test) and the Socrates and piano stills: original to this site.",
       "Portrait of Socrates, plaster cast after the Villa Albani portrait (inv. 1040), 3D scan by SMK – Statens Museum for Kunst with Scan the World, Public Domain Mark: <a href=\"https://www.myminifactory.com/object/3d-print-portrait-of-socrates-50341\">https://www.myminifactory.com/object/3d-print-portrait-of-socrates-50341</a>",
     ],

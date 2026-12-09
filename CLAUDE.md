@@ -118,6 +118,9 @@ Analysis Mode, brand-check polish.
   empty fields render "AWAITING CALIBRATION". Photos via `tools/photo.py` (Pillow in a scratch venv) -> "host
   captures" (gold corner brackets, caption "HOST CAPTURE // NAME"). ONE photo per member (team decision, Nov 17);
   in Analysis Mode the same photo gets a CSS "scan" look and "// UNDER ANALYSIS" (no alternates).
+- Quality-of-consciousness images (Dec 9): `images/qualities/<id>.avif/.jpg`, 1200×800, AI-generated, prompted by each member;
+  data `qualityImage` + `qualityAlt`; shown under the spec sheet, no caption, slate hairline, no gold, scan look in Analysis Mode.
+  Never re-process, crop or tint them. Credits in `sources` (asset credits).
 - "Whose voice?" (Analysis Mode, KEY 12, js/analysis.js `voiceOf`): quoted words (inside quotation marks, plus the
   opening passage) underlined in gold; meter "PLUTARCH x% · OWN VOICE y%" per essay, per author on build pages,
   across builds on member pages. Quotes are labelled by the citation after them (Plato / Milton / Descartes /

@@ -598,6 +598,11 @@ main { display: block; min-height: 60vh; }
 .spec-sheet dt { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.3rem; }
 .spec-sheet dd { margin: 0; font-family: var(--font-head); font-size: 1.2rem; line-height: 1.3; overflow-wrap: anywhere; }
 .host-block { margin: 0 0 2rem; }
+/* quality-of-consciousness image: full column width, slate hairline, square corners, no gold; 3:2 box reserved (no layout shift) */
+.quality-fig { margin: 0; }
+.quality-frame { position: relative; overflow: hidden; border: 1px solid var(--banner-slate); border-radius: 0; aspect-ratio: 3 / 2; background: var(--chasm); }
+.quality-frame picture, .quality-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.quality-credit { margin: 0.45rem 0 0; font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.08em; color: var(--text-muted); }
 .host-block > .label { margin-bottom: 0.75rem; }
 .attr-matrix { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; max-width: 32rem; }
 .attr-matrix li { display: grid; grid-template-columns: minmax(7.5rem, auto) 1fr 2.2rem; align-items: center; gap: 0.9rem; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; }
@@ -804,10 +809,10 @@ main { display: block; min-height: 60vh; }
 /* ---------- Analysis Mode: host capture "scan" look (one photo) ---------- */
 .cap-analysis { display: none; }
 .analysis .capture .cap-analysis { display: inline; }
-.analysis .capture img { filter: grayscale(1) contrast(1.4) brightness(1.04); }
-.analysis .capture .cap-scan { opacity: 0.45; top: 38%; }
+.analysis .capture img, .analysis .quality-frame img { filter: grayscale(1) contrast(1.4) brightness(1.04); }
+.analysis .capture .cap-scan, .analysis .quality-frame .cap-scan { opacity: 0.45; top: 38%; }
 @media (prefers-reduced-motion: no-preference) {
-  .analysis .capture .cap-scan { animation: cap-scan 4.5s linear infinite; }
+  .analysis .capture .cap-scan, .analysis .quality-frame .cap-scan { animation: cap-scan 4.5s linear infinite; }
 }
 
 /* ---------- Analysis Mode: WHOSE VOICE? (KEY 12) ---------- */
