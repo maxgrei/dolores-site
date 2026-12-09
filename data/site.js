@@ -34,12 +34,14 @@ export const site = {
 //                Bulk Apperception, Candor, Vivacity, Curiosity, Humor, Courage, Loyalty, Patience, Imagination
 //   reverie      "Reverie", one line: { believed: "…", now: "…" }  ->  "I believed … → Now I think …"
 //   quality      the member's quality of consciousness (from Build 6 / `positions`)
+//   journal      content/journals/<id> WITHOUT extension, or null: the class journal ("Diagnostic sessions"), one
+//                <article data-date="YYYY-MM-DD"> per entry, copied verbatim. Set it and drop in the file; pages render from it.
 //   qualityImage images/qualities/<id> WITHOUT extension (.avif + .jpg, 1200×800, grayscale): the member's
 //                AI-generated quality-of-consciousness image; qualityAlt = its alt text (checked against the image)
 //   photo        images/members/<id> WITHOUT extension (tools/photo.py writes .avif + .jpg) or null;
 //                ONE photo per member (team decision, Nov 17); caption "HOST CAPTURE // NAME".
 const GEN = "First-year host · Class of 2030";
-const blank = { designation: null, generation: GEN, origin: null, coreDrive: null, aberration: null, attributes: [], reverie: null, photo: null, quality: null, qualityImage: null, qualityAlt: null };
+const blank = { designation: null, generation: GEN, origin: null, coreDrive: null, aberration: null, attributes: [], reverie: null, photo: null, quality: null, qualityImage: null, qualityAlt: null, journal: null };
 export const members = [
   { ...blank, id: "kenna",  name: "Kenna", quality: "Deliberation", designation: "Teddy", origin: "Michigan", photo: "images/members/kenna",
     coreDrive: "Biology Health and Society, Pre-Law", aberration: "I have double jointed thumbs",
@@ -47,7 +49,7 @@ export const members = [
   { ...blank, id: "max",    name: "Max", quality: "Reflexivity", designation: "Bernard", origin: "Michigan",
     photo: "images/members/max",
     coreDrive: "Neuroscience", aberration: "I can solve a rubiks cube",
-    qualityImage: "images/qualities/max", qualityAlt: "Socrates stops mid-stride in a stone street while his companions hurry on; a faint face above him is tied to his chest by a thread of light, and a puddle reflects his face." },
+    journal: "content/journals/max", qualityImage: "images/qualities/max", qualityAlt: "Socrates stops mid-stride in a stone street while his companions hurry on; a faint face above him is tied to his chest by a thread of light, and a puddle reflects his face." },
   { ...blank, id: "mia",    name: "Mia", quality: "Phenomenality", designation: "Akecheta", origin: "Massachusetts", photo: "images/members/mia",
     coreDrive: "Earth and Environmental Studies; Program in the Environment", aberration: "I’ve been to 28 countries",
     qualityImage: "images/qualities/mia", qualityAlt: "A burst of light, an eye, a lens, a glowing sphere and two crystal shapes lead in sequence toward a robed figure, flanked by temples, shields and scrolls." },
@@ -56,7 +58,7 @@ export const members = [
     qualityImage: "images/qualities/alexis", qualityAlt: "Branching threads of light form an infinity loop that crosses at a bright geometric star, with scrolls and temples on one side and shattered fragments on the other." },
   { ...blank, id: "meer",   name: "Meer", quality: "Narration", designation: "Maeve", origin: "Michigan", photo: "images/members/meer",
     coreDrive: "Biochemistry", aberration: "I have a scar on my forehead",
-    qualityImage: "images/qualities/meer", qualityAlt: "Three panels: a man walks a stepping-stone path beneath a sphere of memories, a winged figure guides him by the shoulder, and he sits meditating beneath a radiant circle." },
+    journal: "content/journals/meer", qualityImage: "images/qualities/meer", qualityAlt: "Three panels: a man walks a stepping-stone path beneath a sphere of memories, a winged figure guides him by the shoulder, and he sits meditating beneath a radiant circle." },
   { ...blank, id: "leo",    name: "Leo", designation: "Dolores", quality: "Reconsolidation", origin: "New Jersey", photo: "images/members/leo",
     coreDrive: "Economics", aberration: "I know how to DJ",
     qualityImage: "images/qualities/leo", qualityAlt: "A bearded man raises his hand to refuse an offered bag of coins beneath a translucent head filled with memories, while men rest along a winding stair to a temple and a woman beside a serpent reaches for an apple." },

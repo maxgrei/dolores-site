@@ -10,4 +10,8 @@ Check and fix, then report a short list:
 - Phone width: no horizontal scroll, 16px gutters, tap targets ≥ 44px
 - All CDN scripts pinned to exact versions; no 404s in the console
 - Every image/3D asset has a credit in sources; no copyrighted music or HBO stills
+- Privacy and Westworld rules: first names only for team members; hometowns at state level; Season 1 only (plus Mia's
+  Akecheta designation). EXCEPTION: the journals (`content/journals/`, shown as "Diagnostic sessions" and on
+  `journals/index.html`) are personal writing, exempt from the state-level hometown rule and the S1-only rule. Do not
+  flag or edit them for those; they must still be verbatim and use first names only for team members.
 Take screenshots (desktop + 390px phone) to verify rather than guessing.

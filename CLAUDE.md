@@ -121,6 +121,9 @@ Analysis Mode, brand-check polish.
 - Quality-of-consciousness images (Dec 9): `images/qualities/<id>.avif/.jpg`, 1200×800, AI-generated, prompted by each member;
   data `qualityImage` + `qualityAlt`; shown under the spec sheet, no caption, slate hairline, no gold, scan look in Analysis Mode.
   Never re-process, crop or tint them. Credits in `sources` (asset credits).
+- Diagnostic sessions (Dec 9): class journals in `content/journals/<id>.html` (one `<article data-date>` per entry, verbatim),
+  data `journal`; shown on member pages (collapsible sessions) and compared by date on `journals/index.html` (Diagnostics,
+  linked from Hosts, the footer and the Sitemap). Session numbers count class days across all journals. No gold.
 - "Whose voice?" (Analysis Mode, KEY 12, js/analysis.js `voiceOf`): quoted words (inside quotation marks, plus the
   opening passage) underlined in gold; meter "PLUTARCH x% · OWN VOICE y%" per essay, per author on build pages,
   across builds on member pages. Quotes are labelled by the citation after them (Plato / Milton / Descartes /
@@ -182,3 +185,4 @@ Built since: sound toggle + ambient piano, humor section, ~600ms "reverie" glitc
 - Westworld references are Season 1 only (S1E1–S1E10): episodes, characters, scenes, terms and plot points.
   Nothing from Season 2 or later, even if it would fit.
   Exception: Mia's designation, Akecheta, is allowed (her choice). Every other Westworld reference stays Season 1 only.
+- Journals are personal writing and are exempt from the state-level hometown rule and the S1-only rule. They are still copied verbatim and still first names only for team members.

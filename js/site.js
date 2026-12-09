@@ -115,7 +115,7 @@ function renderChrome() {
   if (footer) footer.innerHTML = `
     <div class="wrap">
       <p>Thank you to ${esc(site.professor)} and our GSI, ${esc(site.gsi)}.</p>
-      <p class="footer-links"><a href="${href("keys/index.html")}">The Key: what the symbols mean</a> <span aria-hidden="true">·</span> <a href="${href("sitemap/index.html")}">Sitemap: every page and essay</a></p>
+      <p class="footer-links"><a href="${href("keys/index.html")}">The Key: what the symbols mean</a> <span aria-hidden="true">·</span> <a href="${href("journals/index.html")}">Diagnostics: every host’s journal</a> <span aria-hidden="true">·</span> <a href="${href("sitemap/index.html")}">Sitemap: every page and essay</a></p>
       <p class="label">${esc(site.course)} // ${esc(site.term)}</p>
     </div>`;
 }
@@ -346,6 +346,13 @@ function renderMember() {
       </div>
       <dl class="spec-sheet">${spec.map(([k, v]) => `<div><dt>${k}</dt><dd>${field(v)}</dd></div>`).join("")}</dl>
       ${qualityFigure(m)}
+      ${m.journal ? `<section class="host-block journal-block" aria-labelledby="journal-h" hidden>
+        <h2 id="journal-h" class="label">Diagnostic sessions // <span class="journal-n">0</span> logged</h2>
+        <p class="journal-epigraph">“Bring yourself back online.” <span class="journal-cite">Bernard, S1E1</span></p>
+        <div class="journal-voice"></div>
+        <div class="sessions"></div>
+        <p class="journal-more"><a href="${href("journals/index.html")}">Compare every host’s sessions</a></p>
+      </section>` : ""}
 
       <section class="host-block" aria-labelledby="attr-h">
         <h2 id="attr-h" class="label" data-key="11">Attribute matrix</h2>
@@ -377,6 +384,82 @@ function renderMember() {
       </section>
     </div>`;
   memberVoice(m);
+  memberJournal(m);
+}
+
+/* ---------- diagnostic sessions (class journals) ----------
+   content/journals/<id>.html holds one <article data-date="YYYY-MM-DD"> per entry, copied verbatim; data/site.js
+   points each member's `journal` at it (null = none yet). Session numbers count class days across every journal,
+   so "SESSION 05" is the same day on every page. */
+const journalCache = {};
+const loadJournal = (m) => (journalCache[m.id] ||= fetch(href(`${m.journal}.html`))
+  .then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
+  .then((t) => {
+    const box = document.createElement("div"); box.innerHTML = t;
+    return [...box.querySelectorAll("article[data-date]")].map((a) => ({ date: a.dataset.date, html: a.innerHTML }))
+      .sort((x, y) => x.date.localeCompare(y.date));
+  })
+  .catch(() => null));
+const journaled = () => members.filter((m) => m.journal);
+const mmdd = (iso) => iso.slice(5).replace("-", ".");
+const sessionLabel = (n, iso) => `SESSION ${pad(n)} // ${mmdd(iso)}`;
+async function journalDates() {
+  const all = await Promise.all(journaled().map(loadJournal));
+  return [...new Set(all.filter(Boolean).flat().map((e) => e.date))].sort();
+}
+// count quotes in each entry for "Whose voice?" (marks them; underlined only in Analysis Mode)
+function voiceEach(scope, bodySel, lineSel) {
+  let total = { total: 0, by: {} };
+  scope.querySelectorAll(bodySel).forEach((b) => {
+    const v = voiceOf(b, [], true);
+    total = addVoice(total, v);
+    const line = b.closest("details, article")?.querySelector(lineSel);
+    if (line) line.textContent = voiceLine(v);
+  });
+  return total;
+}
+
+async function memberJournal(m) {
+  const block = $(".journal-block");
+  if (!block) return;
+  const [entries, dates] = await Promise.all([loadJournal(m), journalDates()]);
+  if (!entries?.length) return;                                         // no journal yet: the section stays hidden
+  block.querySelector(".journal-n").textContent = entries.length;
+  const list = block.querySelector(".sessions");
+  list.innerHTML = entries.map((e) => `
+    <details class="session">
+      <summary><span class="session-label">${sessionLabel(dates.indexOf(e.date) + 1, e.date)}</span><span class="session-voice voice-line"></span></summary>
+      <div class="session-body prose">${e.html}</div>
+    </details>`).join("");
+  const total = voiceEach(list, ".session-body", ".session-voice");
+  block.querySelector(".journal-voice").innerHTML = voiceMeter(total, { title: `WHOSE VOICE? // ${entries.length} SESSIONS` });
+  block.hidden = false;
+  placeKeyMarkers(block);
+}
+
+async function renderJournals() {
+  const root = $("#journals");
+  const have = (await Promise.all(journaled().map(async (m) => [m, await loadJournal(m)]))).filter(([, e]) => e?.length);
+  if (!have.length) { root.innerHTML = `<p class="empty">No sessions logged yet.</p>`; return; }
+  const dates = [...new Set(have.flatMap(([, e]) => e.map((x) => x.date)))].sort();
+  root.innerHTML = `
+    <nav class="session-index" aria-label="Sessions"><ol>${dates.map((d, i) => `<li><a href="#s-${d}">${pad(i + 1)} · ${mmdd(d)}</a></li>`).join("")}</ol></nav>
+    ${dates.map((d, i) => {
+      const cols = have.filter(([, e]) => e.some((x) => x.date === d));
+      return `<section class="diag-row" id="s-${d}" aria-labelledby="s-${d}-h">
+        <h2 class="label" id="s-${d}-h">${sessionLabel(i + 1, d)}</h2>
+        <div class="diag-cols">${cols.map(([m, e]) => `
+          <article class="diag-col" aria-label="${esc(m.name)}, ${mmdd(d)}">
+            <h3 class="diag-who"><a href="${memberHref(m.id)}">${esc(m.name)}</a>${m.designation ? ` <span class="diag-alias">// ${esc(m.designation)}</span>` : ""}</h3>
+            <p class="diag-voice voice-line"></p>
+            <div class="diag-body prose">${e.find((x) => x.date === d).html}</div>
+          </article>`).join("")}
+        </div>
+      </section>`;
+    }).join("")}`;
+  voiceEach(root, ".diag-body", ".diag-voice");
+  placeKeyMarkers(root);
+  if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
 }
 
 async function renderBuild() {
@@ -485,6 +568,6 @@ mountSound();
 mountSign();
 maybeStringsHero();
 maybeOracle();
-({ home: renderHome, essays: renderEssaysIndex, team: renderTeam, member: renderMember, build: renderBuild, sources: renderSources }[page] || (() => {}))();
+({ home: renderHome, essays: renderEssaysIndex, team: renderTeam, member: renderMember, build: renderBuild, sources: renderSources, journals: renderJournals }[page] || (() => {}))();
 placeKeyMarkers();                               // after the page has rendered (markers show only in Analysis Mode)
 

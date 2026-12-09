@@ -15,7 +15,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 const nameOf = (id) => (id === "team" ? "Team Dolores" : members.find((m) => m.id === id)?.name || id);
 const TODAY = new Date().toISOString().slice(0, 10);
 
-const pages = [["Home", "../index.html"], ["Hosts", "../team/index.html"], ["Essays", "../essays/index.html"], ["The Chasm (sources)", "../sources/index.html"]];
+const pages = [["Home", "../index.html"], ["Hosts", "../team/index.html"], ["Essays", "../essays/index.html"], ["Diagnostics (class journals)", "../journals/index.html"], ["The Chasm (sources)", "../sources/index.html"]];
 if (symbols.length) pages.push(["The Key: what the symbols mean", "../keys/index.html"]);
 
 const buildList = builds.map((b) => {
@@ -57,7 +57,10 @@ const html = `<!DOCTYPE html>
 ${buildList}
       </ol>
     </section>
-    <section class="section"><h2>Hosts</h2>
+${members.some((m) => m.journal) ? `    <section class="section"><h2>Diagnostic sessions (class journals)</h2>
+      <ul>${members.filter((m) => m.journal).map((m) => `<li>${esc(m.name)}: <a href="../members/${m.id}.html">on the host profile</a> · <a href="../${m.journal}.html">plain text</a></li>`).join("")}</ul>
+    </section>
+` : ""}    <section class="section"><h2>Hosts</h2>
       <ul>${members.map((m) => `<li><a href="../members/${m.id}.html">${esc(m.name)}</a></li>`).join("")}</ul>
     </section>${symbols.length ? `
     <section class="section"><h2>The Key</h2>
