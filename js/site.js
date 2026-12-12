@@ -469,8 +469,12 @@ async function renderBuild() {
   // a build with a `subtitle` (Build 6: "Conclusion" / "Build 6 · Team Dolores") names its one author there,
   // so the author list and the per-essay author heading are left out (no duplicate "Team Dolores")
   const solo = Boolean(b.subtitle);
+  // optional themeLink: one word of the theme becomes a link (Build 7: "Log" -> Diagnostics)
+  const lab = b.themeLink
+    ? esc(label(b)).replace(new RegExp(`\\b${b.themeLink.word.toUpperCase()}\\b`), (w) => `<a href="${href(b.themeLink.href)}">${w}</a>`)
+    : esc(label(b));
   const head = `
-    <p class="label">${label(b)}</p>
+    <p class="label">${lab}</p>
     <h1 id="build-h">${esc(buildName(b))}</h1>${solo ? `
     <p class="build-sub">${esc(b.subtitle)}</p>` : ""}`;
   const main = $("#build");
@@ -493,7 +497,9 @@ async function renderBuild() {
       return `<article class="essay" id="${a.id}" aria-labelledby="${solo ? "build-h" : a.id + "-h"}">${solo ? "" : `
         <h2 id="${a.id}-h"><a href="${a.id === "team" ? href("team/index.html") : memberHref(a.id)}">${esc(a.name)}</a></h2>`}
         ${e.status === "reached"
-          ? `<p class="essay-meta">${e.words ? e.words + " words" : ""}${e.pages?.length ? " · Plutarch pp. " + e.pages.join(", ") : ""}</p><div class="prose" data-src="${esc(e.file)}"><p class="empty">Loading…</p></div>`
+          ? `<p class="essay-meta">${e.words ? e.words + " words" : ""}${e.pages?.length ? " · Plutarch pp. " + e.pages.join(", ") : ""}</p>${e.words > FOLD_WORDS
+            ? `<details class="session essay-fold"><summary>Read the essay</summary><nav class="essay-jump" aria-label="Sections of ${esc(a.name)}’s essay" hidden></nav><div class="prose" data-src="${esc(e.file)}"><p class="empty">Loading…</p></div></details>`
+            : `<div class="prose" data-src="${esc(e.file)}"><p class="empty">Loading…</p></div>`}`
           : e.status === "posting" ? `<div class="sign-refusal"><p class="label">Being posted</p><p>This essay is on its way.</p></div>` : refusal()}
       </article>`;
     }).join("")}`;
@@ -505,6 +511,9 @@ async function renderBuild() {
       if (!res.ok) throw new Error(res.status);
       el.innerHTML = await res.text();
       const id = el.closest(".essay").id, a = authors.find((x) => x.id === id);
+      const ent = entryFor(b, id);                                         // a title kept only in data (Leo, Build 7) heads the essay
+      if (ent.title && !el.querySelector(".essay-title")) el.insertAdjacentHTML("afterbegin", `<h3 class="essay-title">${esc(ent.title)}</h3>`);
+      sectionJump(el, id);
       voices.push([a.name, annotateEssay(el, entryFor(b, id), { author: a.name, build: b.n, alsoReads: alsoReads(b, id, entryFor(b, id)) })]);
     } catch {
       el.innerHTML = `<p class="empty">This essay could not be loaded.</p>`;
@@ -520,7 +529,30 @@ async function renderBuild() {
       <p class="voice-note">counted from quotation marks</p></section>`);
     placeKeyMarkers(main);
   }
-  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  openTo(location.hash);
+  main.addEventListener("click", (ev) => {                                // in-page links into a folded essay open it first
+    const a = ev.target.closest('a[href*="#"]');
+    if (a && a.pathname === location.pathname) openTo(a.hash);
+  });
+}
+
+// Long essays (Build 7 runs ~3,700 words) are folded; once open, a mono jump list
+// lists their section headings. Heading ids get the author prefix so six essays can share a page.
+const FOLD_WORDS = 2500;
+function sectionJump(prose, id) {
+  const hs = [...prose.querySelectorAll(":scope > h3[id]")];
+  hs.forEach((h) => { h.id = `${id}-${h.id}`; });
+  const nav = prose.closest(".essay-fold")?.querySelector(".essay-jump");
+  if (!nav || !hs.length) return;
+  nav.innerHTML = `<p class="label">SECTIONS</p><ol>${hs.map((h) => `<li><a href="#${h.id}">${esc(h.textContent)}</a></li>`).join("")}</ol>`;
+  nav.hidden = false;
+}
+function openTo(hash) {
+  const t = hash && document.getElementById(decodeURIComponent(hash.slice(1)));
+  if (!t) return;
+  const fold = t.closest(".essay-fold") || t.querySelector(":scope > .essay-fold");
+  if (fold) fold.open = true;
+  t.scrollIntoView();
 }
 
 function renderSources() {

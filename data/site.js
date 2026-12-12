@@ -69,6 +69,7 @@ export const members = [
 // `pages` are the Plutarch page refs cited in the essay (for Analysis Mode).
 // `words` counts the essay body, not the opening quotation.
 // `sources` and `episodes` (Westworld S1 episodes cited, e.g. "S1E10 The Bicameral Mind") feed Analysis Mode.
+// `themeLink` (optional) links one word of the theme on the build page (Build 7: "Log" -> Diagnostics).
 // `claim` is the essay's own thesis sentence, copied verbatim. A past-due build with no post for a member
 // shows "Being posted" (computed in js/site.js from `due`); future ones stay "Locked".
 export const builds = [
@@ -191,7 +192,27 @@ export const builds = [
               claim: "Through Epaminondas and Socrates, Plutarch seems to show deliberation and reconsolidation retraining impulses over time, reflexivity taking over when that training fails, phenomenality turning something felt as outside the self into inner experience, and narration taking those changes to create a life of virtue, which together point toward a nonreductive theory of consciousness." },
     },
   },
-  { n: 7, title: null, theme: "Personal reflections: transitions from the Log", team: false, due: "2026-12-11", status: "locked", entries: {} },
+  { n: 7, title: null, theme: "Personal reflections: transitions from the Log", team: false, due: "2026-12-11", status: "reached",
+    themeLink: { word: "Log", href: "journals/index.html" }, entries: {
+      kenna: { status: "reached", title: null, file: "content/build-7/kenna.html", words: 3712,
+             pages: ["83", "84", "92", "93", "99", "108", "109", "111", "112–113"], sources: ["Plutarch, Socrates’ Daimonion, trans. Russell", "John Milton, Paradise Lost, Book IX (cited IX.767)", "Scarry, The Body in Pain", "Larmore, The Practices of the Self"], episodes: [],
+             claim: "Together, Plutarch and Milton lead me to see deliberation as a tool for all people to use and become more consciously free through the practice of restraint." },
+      max: { status: "reached", title: null, file: "content/build-7/max.html", words: 3764,
+             pages: ["91", "92–93", "98", "99", "100", "104", "105", "106", "108–109", "111", "112"], sources: ["Plutarch, Socrates’ Daimonion, trans. Russell", "Descartes, Meditations, Second Meditation (pp. 20–22)", "Scarry, The Body in Pain", "Larmore, The Practices of the Self", "Westworld, Season 1"], episodes: [],
+             claim: "Consciousness takes hold of physical causes at a specific point: the pause between a bodily input and the body's response, where the mind, by reading its own state, finds somewhere to stand outside the stream of causes and decides which way the input will push." },
+      mia: { status: "reached", title: null, file: "content/build-7/mia.html", words: 3763,
+             pages: ["91", "92", "97", "99", "103", "104–105", "109", "113"], sources: ["Plutarch, Socrates’ Daimonion, trans. Russell", "Scarry, “The Interior Structure of the Artifact” (pp. 290, 307)", "Westworld, Season 1"], episodes: [],
+             claim: "Consciousness is therefore an ongoing cycle in which individuals are shaped by the world while simultaneously reshaping it through their experiences." },
+      alexis: { status: "reached", title: null, file: "content/build-7/alexis.html", words: 3688,
+             pages: ["91", "92", "93", "96", "99", "104"], sources: ["Plutarch, Socrates’ Daimonion, trans. Russell", "John Milton, Paradise Lost (cited 581-585)", "Westworld, Season 1"], episodes: [],
+             claim: "Ultimately, reconsolidation takes unconscious drives, external influences, and even catastrophic mistakes and subjects them to conscious evaluation, creating an elastic and ever-changing unconscious over time." },
+      meer: { status: "reached", title: null, file: "content/build-7/meer.html", words: 3986,
+             pages: ["83", "85", "92–93", "96", "97", "98", "100", "101", "108–109", "110", "112", "119"], sources: ["Plutarch, Socrates’ Daimonion, trans. Russell", "Plato, Phaedo (cited 65e-d, 80d-81t, 107c-d, 114c)", "John Milton, Paradise Lost"], episodes: [],
+             claim: "Both believe that after attaining virtue, narrative consciousness is less necessary." },
+      leo: { status: "reached", title: "Learning to Shape Who I Am", file: "content/build-7/leo.html", words: 3548,
+             pages: ["98–99", "104", "108"], sources: ["Plutarch, Socrates’ Daimonion, trans. Russell", "John Milton, Paradise Lost, Book IX (cited IX.708–709, IX.758–759)", "Hegel, The Phenomenology of Spirit (master-slave dialectic)"], episodes: [],
+             claim: "I now think consciousness may also give me the ability to reconsider and gradually reshape who I am." },
+    } },
   { n: 8, title: null, theme: "Overall conclusion", team: false, due: "2026-12-18", status: "locked", entries: {} },
 ];
 

@@ -278,6 +278,19 @@ main { display: block; min-height: 60vh; }
 .essay { padding-block: 2.5rem; border-top: 1px solid var(--border); scroll-margin-top: 1rem; }
 .essay h2 a { text-decoration: none; }
 .essay-meta { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); letter-spacing: 0.04em; margin: 0 0 1.5rem; }
+/* long essays (Build 7) fold into a .session details; open, they show a mono jump list of their sections */
+.essay-fold { border-top: 1px solid var(--border); max-width: var(--measure); }
+.essay-fold > summary { color: var(--text-muted); text-transform: uppercase; }
+.essay-fold[open] > summary { margin-bottom: 1rem; }
+.essay-jump { margin: 0 0 2rem; padding: 0.6rem 0 0.6rem 1rem; border-left: 1px solid var(--border); }
+.essay-jump .label { margin: 0 0 0.25rem; color: var(--text-muted); }
+.essay-jump ol { list-style: none; margin: 0; padding: 0; }
+.essay-jump a { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.04em; color: var(--text); text-decoration-color: var(--text-muted); }   /* slate, not gold: gold stays rare */
+.essay-jump a:hover, .essay-jump a:focus-visible { text-decoration-color: var(--accent); outline-color: var(--accent); }
+.prose > h3[id] { margin: 2.5rem 0 0.75rem; font-family: var(--font-head); font-size: 1.5rem; font-weight: 500; scroll-margin-top: 1rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .essay-fold[open] > .essay-jump, .essay-fold[open] > .prose { animation: session-in 700ms var(--ease-out); }
+}
 
 .sign-refusal { border-left: 1px solid var(--sign); padding: 0.25rem 0 0.25rem 1rem; margin: 0; }
 .sign-refusal .label { margin-bottom: 0.25rem; }

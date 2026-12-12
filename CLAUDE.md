@@ -131,6 +131,10 @@ Analysis Mode, brand-check polish.
 - Build status: entries with no post on a past-due build show "Being posted" (computed from `due` in js/site.js);
   future builds stay "Locked". A "near" build has a real page with an "In progress // due …" placeholder,
   and links to it open instead of refusing; it fills in once entries are added and status flips to "reached". Every entry has a verbatim `claim` (thesis sentence) for Analysis Mode.
+- Long essays (> 2,500 words, i.e. Build 7) fold on build pages into a `.session essay-fold` details; open, a mono
+  "SECTIONS" jump list lists the essay's `<h3 id>` section headings (ids get the author prefix at load). A hash to an
+  essay or heading opens its fold. A title kept only in data (Leo, Build 7) is rendered as the essay's `.essay-title`.
+  Optional build `themeLink` links one theme word (Build 7: "Log" -> journals/index.html).
 - `html.can-3d` (set in js/site.js boot) = motion allowed + WebGL; it switches the oracle/piano to tall sticky scroll stages.
 - `js/analysis.js` — Analysis Mode toggle, "analysis" typing, Esc, sessionStorage `dolores:analysis`
   (per visit on purpose: a remembered wireframe hero looked broken),
@@ -151,7 +155,7 @@ Stage files by explicit path (never `git add -A`) and check `git show --stat HEA
 
 ## Open items: what's needed next
 From the team (Max to send; save verbatim, never retype):
-- Builds 1–5 are complete for all six members (Nov 19). Next: Build 6 (team, due Nov 20), then everyone's 7–8.
+- Builds 1–7 are complete for all six members (Build 7 posted Dec 11). Next: everyone's Build 8 (due Dec 18).
 - Designations so far: Max = Bernard, Kenna = Teddy, Alexis = Logan, Meer = Maeve, Leo = Dolores, Mia = Akecheta
   (the one allowed Season 2 exception, see Tech rules). All six photos are in (Dec 7).
   Majors (core drive) and fun facts (known aberration) are in for everyone (Nov 30).
