@@ -218,10 +218,10 @@ export const builds = [
     epigraph: { text: "This whole world is a story. I've read every page except the last one. I need to find out how it ends.", cite: "The Man in Black, S1E4 “Dissonance Theory”" },
     entries: {
       max: { status: "reached", title: null, file: "content/build-8/max.html", words: 747,
-             pages: ["91", "92", "99"], sources: ["Plutarch, Socrates’ Daimonion, trans. Russell", "Kenna, Build 7", "Meer, Build 7", "Leo, Build 7", "Alexis, Build 7"], episodes: [],
+             pages: ["91", "92", "99"], sources: ["Plutarch, Socrates’ Daimonion, trans. Russell", "Dennett, Consciousness Explained (multiple-drafts model, named)", "Kenna, Build 7", "Meer, Build 7", "Leo, Build 7", "Alexis, Build 7", "Mia, Build 7 (paraphrased)"], episodes: [],
              claim: "Notwithstanding that reservation, to the extent that reflexivity holds up, consciousness may escape purely physical causation by adding a level at which meaning, goals, and self-understanding do real work." },
       leo: { status: "reached", title: null, file: "content/build-8/leo.html", words: 833,
-             pages: ["99"], sources: ["Plutarch, Socrates’ Daimonion, trans. Russell", "John Milton, Paradise Lost"], episodes: [],
+             pages: ["99"], sources: ["Plutarch, Socrates’ Daimonion, trans. Russell", "John Milton, Paradise Lost", "Dennett, Consciousness Explained (multiple-drafts model, named)"], episodes: [],
              claim: "Perhaps freedom lies not in our ability to control the experiences that shape us, but in our ability to reconsider their significance and use our understanding of who we want to become to influence our future behavior." },
     } },
 ];
