@@ -114,7 +114,8 @@ export function annotateEssay(prose, entry, { author, build, alsoReads = [] }) {
    labelled by the citation that follows it in its sentence: Plato (Stephanus refs like 107c),
    Milton (book numerals like IX.708), Descartes (low pages when the essay cites Descartes),
    Plutarch ("Plutarch" or pp.80–130); anything else is just QUOTED. */
-const VOICE_ORDER = ["PLUTARCH", "PLATO", "MILTON", "DESCARTES", "QUOTED"];
+// teammates: a quote wrapped in an element with data-voice="<member id>" (Max's Build 8 quotes four Build 7s)
+const VOICE_ORDER = ["PLUTARCH", "PLATO", "MILTON", "DESCARTES", "KENNA", "MAX", "MIA", "ALEXIS", "MEER", "LEO", "QUOTED"];
 const wc = (s) => (s.trim().match(/\S+/g) || []).length;
 
 function sourceOf(after, sources = []) {
@@ -168,7 +169,11 @@ export function voiceOf(prose, sources = [], wrap = false) {
       if (wrap) { const r = document.createRange(); r.selectNodeContents(el); const s = document.createElement("span"); s.className = "voice-q"; s.dataset.src = "PLUTARCH"; s.appendChild(r.extractContents()); el.appendChild(s); }
       continue;
     }
-    const ranges = quoteRanges(text).map(([a, b]) => ({ a, b, src: sourceOf(text.slice(b), sources) }));
+    const voiceAt = (off) => at(off)[0].parentElement.closest("[data-voice]")?.dataset.voice?.toUpperCase();
+    const ranges = quoteRanges(text).map(([a, b]) => {
+      const who = voiceAt(a + 1);
+      return { a, b, src: who && VOICE_ORDER.includes(who) ? who : sourceOf(text.slice(b), sources) };
+    });
     for (const r of ranges) by[r.src] += wc(text.slice(r.a, r.b));
     if (wrap) for (const r of [...ranges].reverse()) {          // last first, so earlier offsets stay valid
       const range = document.createRange();

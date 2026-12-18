@@ -135,6 +135,10 @@ Analysis Mode, brand-check polish.
   "SECTIONS" jump list lists the essay's `<h3 id>` section headings (ids get the author prefix at load). A hash to an
   essay or heading opens its fold. A title kept only in data (Leo, Build 7) is rendered as the essay's `.essay-title`.
   Optional build `themeLink` links one theme word (Build 7: "Log" -> journals/index.html).
+- Build 8 = each member's Conclusion: also rendered at the end of their member page (`#conclusion`, mono "BUILD 08" over
+  "Conclusion"), hidden until posted. Build page shows the assignment epigraph (`epigraph` in data). Max's text carries one
+  edit he approved (the Dennett clause). Teammate quotes are wrapped `<a class="team-quote" data-voice="<id>" data-build="7">`
+  (text unchanged): js links them to `members/<id>.html#build-7` and "Whose voice?" counts them under that teammate's name.
 - `html.can-3d` (set in js/site.js boot) = motion allowed + WebGL; it switches the oracle/piano to tall sticky scroll stages.
 - `js/analysis.js` — Analysis Mode toggle, "analysis" typing, Esc, sessionStorage `dolores:analysis`
   (per visit on purpose: a remembered wireframe hero looked broken),
@@ -155,7 +159,8 @@ Stage files by explicit path (never `git add -A`) and check `git show --stat HEA
 
 ## Open items: what's needed next
 From the team (Max to send; save verbatim, never retype):
-- Builds 1–7 are complete for all six members (Build 7 posted Dec 11). Next: everyone's Build 8 (due Dec 18).
+- Builds 1–7 are complete for all six members (Build 7 posted Dec 11). Build 8 (Conclusion, due Dec 18): Max and Leo
+  posted Dec 18; Kenna, Mia, Alexis, Meer still to come (their rows read "Being posted").
 - Designations so far: Max = Bernard, Kenna = Teddy, Alexis = Logan, Meer = Maeve, Leo = Dolores, Mia = Akecheta
   (the one allowed Season 2 exception, see Tech rules). All six photos are in (Dec 7).
   Majors (core drive) and fun facts (known aberration) are in for everyone (Nov 30).

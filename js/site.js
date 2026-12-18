@@ -22,7 +22,16 @@ const page = body.dataset.page;
 const buildName = (b) => b.title || `Build ${b.n}`;
 const buildHref = (n, anchor = "") => href(`essays/build-${n}/index.html${anchor ? "#" + anchor : ""}`);
 const authorsFor = (b) => (b.team ? [{ id: "team", name: "Team Dolores" }] : members);
-const entryFor = (b, id) => b.entries[id] || { status: pastDue(b) ? "posting" : "locked" };
+// no entry: "Being posted" once the build is past due or already open to others (Build 8: Max and Leo first)
+const entryFor = (b, id) => b.entries[id] || { status: pastDue(b) || b.status === "reached" ? "posting" : "locked" };
+// teammate quotes in an essay (<a class="team-quote" data-voice="kenna" data-build="7">) link to that build on the
+// teammate's member page; analysis.js counts them under the teammate's name in "Whose voice?"
+const linkVoices = (prose) => prose.querySelectorAll("a.team-quote[data-voice]").forEach((a) => {
+  const who = members.find((m) => m.id === a.dataset.voice);
+  if (!who) return;
+  a.href = href(`members/${who.id}.html${a.dataset.build ? "#build-" + a.dataset.build : ""}`);
+  a.title = `${who.name}${a.dataset.build ? ", Build " + a.dataset.build : ""}`;
+});
 const memberHref = (id) => href(`members/${id}.html`);
 const reachedCount = (id) => builds.filter((b) => entryFor(b, b.team ? "team" : id).status === "reached").length;
 const fmtDate = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
@@ -376,15 +385,38 @@ function renderMember() {
             ? `<a href="${buildHref(b.n, id)}">${name}</a>`
             : b.status === "near" ? `<a href="${buildHref(b.n)}">${name}</a>`
             : `<span${e.status === "locked" || e.status === "near" ? " data-locked" : ""}>${name}</span>`;
-          return `<li>
+          return `<li id="build-${b.n}">
             <div class="hb-row"><span class="num">BUILD ${pad(b.n)}${b.team ? " // TEAM" : ""}</span><span class="what">${head}</span>${statusChip(e.status)}</div>
             ${e.claim ? `<blockquote class="hb-claim">“${esc(e.claim)}”</blockquote>` : ""}
           </li>`;
         }).join("")}</ol>
       </section>
+      <section class="host-block conclusion-block" id="conclusion" aria-labelledby="conclusion-h" hidden>
+        <p class="label">BUILD 08</p>
+        <h2 id="conclusion-h">Conclusion</h2>
+        <div class="prose"></div>
+      </section>
     </div>`;
-  memberVoice(m);
-  memberJournal(m);
+  // async parts load above the builds list, so jump to #build-N / #conclusion once they have settled
+  Promise.allSettled([memberConclusion(m), memberVoice(m), memberJournal(m)]).then(() => {
+    if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+  });
+}
+
+// the assignment puts each person's conclusion (Build 8) at the end of their writing, headed "Conclusion";
+// hidden until that member's Build 8 is posted
+async function memberConclusion(m) {
+  const e = builds.find((b) => b.n === 8)?.entries[m.id];
+  if (e?.status !== "reached") return;
+  const block = $(".conclusion-block"), prose = block.querySelector(".prose");
+  try {
+    const res = await fetch(href(e.file));
+    if (!res.ok) throw new Error(res.status);
+    prose.innerHTML = await res.text();
+  } catch { return; }
+  linkVoices(prose);
+  voiceOf(prose, e.sources || [], true);                                 // quotes underlined in Analysis Mode
+  block.hidden = false;
 }
 
 /* ---------- diagnostic sessions (class journals) ----------
@@ -475,7 +507,8 @@ async function renderBuild() {
     : esc(label(b));
   const head = `
     <p class="label">${lab}</p>
-    <h1 id="build-h">${esc(buildName(b))}</h1>${solo ? `
+    <h1 id="build-h">${esc(buildName(b))}</h1>${b.epigraph ? `
+    <p class="build-epigraph">“${esc(b.epigraph.text)}” <span class="build-epigraph-cite">${esc(b.epigraph.cite)}</span></p>` : ""}${solo ? `
     <p class="build-sub">${esc(b.subtitle)}</p>` : ""}`;
   const main = $("#build");
 
@@ -514,6 +547,7 @@ async function renderBuild() {
       const ent = entryFor(b, id);                                         // a title kept only in data (Leo, Build 7) heads the essay
       if (ent.title && !el.querySelector(".essay-title")) el.insertAdjacentHTML("afterbegin", `<h3 class="essay-title">${esc(ent.title)}</h3>`);
       sectionJump(el, id);
+      linkVoices(el);
       voices.push([a.name, annotateEssay(el, entryFor(b, id), { author: a.name, build: b.n, alsoReads: alsoReads(b, id, entryFor(b, id)) })]);
     } catch {
       el.innerHTML = `<p class="empty">This essay could not be loaded.</p>`;

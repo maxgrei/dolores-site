@@ -213,7 +213,17 @@ export const builds = [
              pages: ["98–99", "104", "108"], sources: ["Plutarch, Socrates’ Daimonion, trans. Russell", "John Milton, Paradise Lost, Book IX (cited IX.708–709, IX.758–759)", "Hegel, The Phenomenology of Spirit (master-slave dialectic)"], episodes: [],
              claim: "I now think consciousness may also give me the ability to reconsider and gradually reshape who I am." },
     } },
-  { n: 8, title: null, theme: "Overall conclusion", team: false, due: "2026-12-18", status: "locked", entries: {} },
+  { n: 8, title: null, theme: "Overall conclusion", team: false, due: "2026-12-18", status: "reached",
+    // the assignment's epigraph, shown small and italic at the top of the Build 8 page
+    epigraph: { text: "This whole world is a story. I've read every page except the last one. I need to find out how it ends.", cite: "The Man in Black, S1E4 “Dissonance Theory”" },
+    entries: {
+      max: { status: "reached", title: null, file: "content/build-8/max.html", words: 747,
+             pages: ["91", "92", "99"], sources: ["Plutarch, Socrates’ Daimonion, trans. Russell", "Kenna, Build 7", "Meer, Build 7", "Leo, Build 7", "Alexis, Build 7"], episodes: [],
+             claim: "Notwithstanding that reservation, to the extent that reflexivity holds up, consciousness may escape purely physical causation by adding a level at which meaning, goals, and self-understanding do real work." },
+      leo: { status: "reached", title: null, file: "content/build-8/leo.html", words: 833,
+             pages: ["99"], sources: ["Plutarch, Socrates’ Daimonion, trans. Russell", "John Milton, Paradise Lost"], episodes: [],
+             claim: "Perhaps freedom lies not in our ability to control the experiences that shape us, but in our ability to reconsider their significance and use our understanding of who we want to become to influence our future behavior." },
+    } },
 ];
 
 // Humor: the team's jokes and favorite character lines for the home page. Left empty on purpose:
