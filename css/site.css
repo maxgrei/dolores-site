@@ -675,6 +675,20 @@ main { display: block; min-height: 60vh; }
 /* Build 8: the assignment's epigraph, small italic under the heading */
 .build-epigraph { max-width: 40rem; margin: -0.5rem 0 2rem; font-family: var(--font-body); font-style: italic; font-size: 0.95rem; line-height: 1.5; color: var(--text-muted); }
 .build-epigraph-cite { font-family: var(--font-mono); font-style: normal; font-size: 0.68rem; letter-spacing: 0.06em; white-space: nowrap; }
+/* Build 8 portfolio: quality image -> Build 7 (folded) -> Conclusion panel -> word total. No gold: the panel is
+   marked by a slate frame, the surface tone and a Dolores-blue rule, so the new work reads at a glance */
+.portfolio .pf-quality { max-width: 40rem; margin: 0 0 2.5rem; }
+.portfolio .pf-quality > .label { margin: 0 0 0.6rem; }
+.pf-divider { margin: 0 0 0.4rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+.pf-collected .essay-meta { margin-bottom: 0.75rem; }
+.pf-conclusion {
+  max-width: calc(var(--measure) + 4rem); margin: 3.5rem 0 1.25rem; padding: 1.5rem clamp(1rem, 4vw, 2rem) 1.75rem;
+  background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--accent);
+}
+.pf-new { margin: 0 0 0.35rem; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.12em; color: var(--text); }
+.pf-conclusion h2 { margin: 0 0 0.5rem; font-size: clamp(2rem, 6vw, 2.75rem); }
+.pf-conclusion .prose { font-family: var(--font-body); line-height: 1.6; }
+.pf-total { margin: 0; font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.08em; color: var(--text-muted); }
 /* member pages: the conclusion closes the profile, after the builds list */
 .conclusion-block > .label { margin: 0 0 0.25rem; }
 .conclusion-block h2 { margin: 0 0 1rem; }

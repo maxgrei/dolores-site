@@ -56,13 +56,15 @@ const pic = (src, alt, cls) => `<picture class="${cls}"><source srcset="${href(s
   `<img src="${href(src)}.jpg" width="640" height="800" alt="${alt}" loading="lazy" decoding="async"></picture>`;
 // the member's quality-of-consciousness image (AI-generated, prompted by the member): no caption (team decision),
 // slate hairline, no gold; Analysis Mode gives it the same scan look as the host captures
-const qualityFigure = (m) => !m.qualityImage ? "" : `
-      <section class="host-block quality-block" aria-labelledby="qual-h">
-        <h2 id="qual-h" class="label">Quality of consciousness // ${esc((m.quality || "").toUpperCase())}</h2>
+const qualityLabel = (m) => `Quality of consciousness // ${esc((m.quality || "").toUpperCase())}`;
+const qualityPicture = (m) => `
         <figure class="quality-fig">
           <div class="quality-frame"><picture><source srcset="${href(m.qualityImage)}.avif" type="image/avif"><img src="${href(m.qualityImage)}.jpg" width="1200" height="800" alt="${esc(m.qualityAlt || "")}" loading="lazy" decoding="async"></picture><span class="cap-scan" aria-hidden="true"></span></div>
           <p class="quality-credit">AI-generated image · prompted by ${esc(m.name)}</p>
-        </figure>
+        </figure>`;
+const qualityFigure = (m) => !m.qualityImage ? "" : `
+      <section class="host-block quality-block" aria-labelledby="qual-h">
+        <h2 id="qual-h" class="label">${qualityLabel(m)}</h2>${qualityPicture(m)}
       </section>`;
 const portrait = (m, cls = "") => {
   if (!m.photo) return `<div class="portrait is-placeholder ${cls}" role="img" aria-label="Placeholder portrait for ${esc(m.name)}"><span>${esc(m.name[0])}</span><small>PHOTO PENDING</small></div>`;
@@ -378,7 +380,7 @@ function renderMember() {
       </section>
       <section class="host-block" aria-labelledby="builds-h">
         <h2 id="builds-h" class="label">Builds // ${reachedCount(m.id)} of ${builds.length} reached</h2>
-        <ol class="host-builds">${builds.map((b) => {
+        <ol class="host-builds">${builds.filter((b) => !(b.n === 8 && entryFor(b, m.id).status === "reached")).map((b) => {
           const id = b.team ? "team" : m.id, e = entryFor(b, id);
           const name = `${esc(buildName(b))}${b.theme ? ` <span class="theme">${esc(b.theme)}</span>` : ""}`;
           const head = e.status === "reached"
@@ -518,6 +520,7 @@ async function renderBuild() {
     return;
   }
 
+  if (b.portfolio) return renderPortfolio(b, head, main);
   const authors = authorsFor(b);
   main.innerHTML = head + (solo ? "" : `
     <nav aria-label="Essays in this build"><ul class="toc">${authors.map((a) => entryFor(b, a.id).status === "reached"
@@ -563,11 +566,73 @@ async function renderBuild() {
       <p class="voice-note">counted from quotation marks</p></section>`);
     placeKeyMarkers(main);
   }
+  afterBuild(main);
+}
+function afterBuild(main) {
   openTo(location.hash);
   main.addEventListener("click", (ev) => {                                // in-page links into a folded essay open it first
     const a = ev.target.closest('a[href*="#"]');
     if (a && a.pathname === location.pathname) openTo(a.hash);
   });
+}
+
+/* Build 8 = each member's full portfolio (`portfolio: true`): quality image, then Build 7 (the collected revision
+   of Builds 1, 3, 4 & 5, folded with its jump list), then the Conclusion in a framed panel marked as the new work,
+   then a word total. Builds 2 and 6 (team) are not repeated. */
+async function renderPortfolio(b, head, main) {
+  const prev = builds.find((x) => x.n === 7);
+  const meta = (e) => `<p class="essay-meta">${e.words ? e.words + " words" : ""}${e.pages?.length ? " · Plutarch pp. " + e.pages.join(", ") : ""}</p>`;
+  main.innerHTML = head + `
+    <nav aria-label="Portfolios in this build"><ul class="toc">${members.map((m) => entryFor(b, m.id).status === "reached"
+      ? `<li><a href="#${m.id}">${esc(m.name)}</a></li>`
+      : `<li class="locked">${esc(m.name)} <span class="label">· being posted</span></li>`).join("")}</ul></nav>
+    ${members.map((m) => {
+      const e = entryFor(b, m.id), p = entryFor(prev, m.id);
+      const name = `<h2 id="${m.id}-h"><a href="${memberHref(m.id)}">${esc(m.name)}</a></h2>`;
+      if (e.status !== "reached") return `<article class="essay" id="${m.id}" aria-labelledby="${m.id}-h">${name}
+        <div class="sign-refusal"><p class="label">Being posted</p><p>This portfolio is on its way.</p></div></article>`;
+      return `<article class="essay portfolio" id="${m.id}" aria-labelledby="${m.id}-h">${name}
+        ${m.qualityImage ? `<div class="pf-quality"><p class="label">${qualityLabel(m)}</p>${qualityPicture(m)}</div>` : ""}
+        ${p.status === "reached" ? `<section class="pf-collected" aria-labelledby="${m.id}-b7">
+          <p class="pf-divider label" id="${m.id}-b7">COLLECTED WRITINGS // BUILDS 1, 3, 4 &amp; 5 (BUILD 7)</p>
+          ${meta(p)}
+          <details class="session essay-fold"><summary>Read the collected writings</summary><nav class="essay-jump" aria-label="Sections of ${esc(m.name)}’s collected writings" hidden></nav><div class="prose" data-src="${esc(p.file)}" data-build="7"><p class="empty">Loading…</p></div></details>
+        </section>` : ""}
+        <section class="pf-conclusion" aria-labelledby="${m.id}-concl-h">
+          <p class="pf-new label">BUILD 8 // NEW FOR THIS BUILD</p>
+          <h2 id="${m.id}-concl-h">Conclusion</h2>
+          ${meta(e)}
+          <div class="prose" data-src="${esc(e.file)}" data-build="8"><p class="empty">Loading…</p></div>
+        </section>
+        <p class="pf-total">BUILD 7 ${(p.words || 0).toLocaleString("en-US")} + CONCLUSION ${e.words.toLocaleString("en-US")} = TOTAL ${((p.words || 0) + e.words).toLocaleString("en-US")} WORDS</p>
+      </article>`;
+    }).join("")}`;
+
+  const voices = [];
+  await Promise.all([...main.querySelectorAll("[data-src]")].map(async (el) => {
+    const id = el.closest(".essay").id, m = members.find((x) => x.id === id);
+    const bb = el.dataset.build === "7" ? prev : b, ent = entryFor(bb, id);
+    try {
+      const res = await fetch(href(el.dataset.src));
+      if (!res.ok) throw new Error(res.status);
+      el.innerHTML = await res.text();
+    } catch { el.innerHTML = `<p class="empty">This essay could not be loaded.</p>`; return; }
+    if (ent.title && !el.querySelector(".essay-title")) el.insertAdjacentHTML("afterbegin", `<h3 class="essay-title">${esc(ent.title)}</h3>`);
+    sectionJump(el, id);
+    linkVoices(el);
+    const v = annotateEssay(el, ent, { author: m.name, build: bb.n, alsoReads: alsoReads(bb, id, ent) });
+    if (bb === b) voices.push([m.name, v]);
+  }));
+  if (voices.length) {
+    const order = members.map((x) => x.name);
+    voices.sort((x, y) => order.indexOf(x[0]) - order.indexOf(y[0]));
+    main.querySelector(".toc").closest("nav").insertAdjacentHTML("afterend", `<section class="voice-summary" aria-label="Whose voice? conclusions by author" data-key="12">
+      <p class="label">WHOSE VOICE? // CONCLUSIONS BY AUTHOR</p>
+      <ul>${voices.map(([n, v]) => `<li><span class="vs-name">${esc(n)}</span> <span class="voice-line">${voiceLine(v)}</span></li>`).join("")}</ul>
+      <p class="voice-note">counted from quotation marks</p></section>`);
+    placeKeyMarkers(main);
+  }
+  afterBuild(main);
 }
 
 // Long essays (Build 7 runs ~3,700 words) are folded; once open, a mono jump list

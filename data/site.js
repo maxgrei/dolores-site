@@ -214,15 +214,29 @@ export const builds = [
              claim: "I now think consciousness may also give me the ability to reconsider and gradually reshape who I am." },
     } },
   { n: 8, title: null, theme: "Overall conclusion", team: false, due: "2026-12-18", status: "reached",
-    // the assignment's epigraph, shown small and italic at the top of the Build 8 page
+    // portfolio: the Build 8 page shows each member's quality image, Build 7 (collected Builds 1, 3, 4 & 5) and the
+    // Conclusion (marked as the new work); the assignment's epigraph is shown small and italic at the top
+    portfolio: true,
     epigraph: { text: "This whole world is a story. I've read every page except the last one. I need to find out how it ends.", cite: "The Man in Black, S1E4 “Dissonance Theory”" },
     entries: {
+      kenna: { status: "reached", title: null, file: "content/build-8/kenna.html", words: 435,
+             pages: ["99"], sources: ["Plutarch, Socrates’ Daimonion, trans. Russell", "John Milton, Paradise Lost", "Dennett (named)"], episodes: [],
+             claim: "However, Plutarch’s work implies a relational consciousness capable of stemming into multiple different versions of self." },
       max: { status: "reached", title: null, file: "content/build-8/max.html", words: 747,
              pages: ["91", "92", "99"], sources: ["Plutarch, Socrates’ Daimonion, trans. Russell", "Dennett, Consciousness Explained (multiple-drafts model, named)", "Kenna, Build 7", "Meer, Build 7", "Leo, Build 7", "Alexis, Build 7", "Mia, Build 7 (paraphrased)"], episodes: [],
              claim: "Notwithstanding that reservation, to the extent that reflexivity holds up, consciousness may escape purely physical causation by adding a level at which meaning, goals, and self-understanding do real work." },
       leo: { status: "reached", title: null, file: "content/build-8/leo.html", words: 833,
              pages: ["99"], sources: ["Plutarch, Socrates’ Daimonion, trans. Russell", "John Milton, Paradise Lost", "Dennett, Consciousness Explained (multiple-drafts model, named)"], episodes: [],
              claim: "Perhaps freedom lies not in our ability to control the experiences that shape us, but in our ability to reconsider their significance and use our understanding of who we want to become to influence our future behavior." },
+      mia: { status: "reached", title: null, file: "content/build-8/mia.html", words: 613,
+             pages: [], sources: ["Plutarch, Socrates’ Daimonion, trans. Russell", "Scarry, “The Interior Structure of the Artifact”"], episodes: [],
+             claim: "Together, these ideas offer a non-reductive account of consciousness." },
+      alexis: { status: "reached", title: null, file: "content/build-8/alexis.html", words: 335,
+             pages: [], sources: ["Plutarch, Socrates’ Daimonion, trans. Russell", "John Milton, Paradise Lost", "Dennett, Consciousness Explained (multiple-drafts model, named)", "Libet et al., “Time of Conscious Intention To Act” (named)"], episodes: [],
+             claim: "Instead, Plutarch’s reconsolidation points to how consciousness, through looking back and reworking the meaning of our experiences, can shape the brain and our actions." },
+      meer: { status: "reached", title: null, file: "content/build-8/meer.html", words: 400,
+             pages: ["85", "97"], sources: ["Plutarch, Socrates’ Daimonion, trans. Russell", "Plato, Phaedo"], episodes: [],
+             claim: "Through the mind having a specific goal of virtue, it guides the brain to actions that will lead to that result, which goes against the reductionist idea that the brain completely controls the mind." },
     } },
 ];
 
