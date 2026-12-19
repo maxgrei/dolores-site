@@ -62,7 +62,6 @@ export function mountAnalysis() {
 
 /* ---------- essay margin notes ---------- */
 const CITE = /\((?:Plutarch,\s*)?(\d+(?:[–-]\d+)?)\)/g;
-const wordsIn = (el) => (el.textContent.trim().match(/\S+/g) || []).length;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 // Adds one diagnostic card per essay and a note beside each paragraph. Hidden unless html.analysis.
@@ -81,7 +80,7 @@ export function annotateEssay(prose, entry, { author, build, alsoReads = [] }) {
     const note = document.createElement("span");
     note.className = "mnote";
     note.setAttribute("aria-hidden", "true");
-    note.innerHTML = `${tag} · ${wordsIn(el)} W${refs.length ? `<br>PLUTARCH ${[...new Set(refs)].map((r) => "P." + r).join(" · ")}` : ""}`;
+    note.innerHTML = `${tag}${refs.length ? `<br>PLUTARCH ${[...new Set(refs)].map((r) => "P." + r).join(" · ")}` : ""}`;
     el.classList.add("has-mnote");
     el.prepend(note);
   }
@@ -96,7 +95,6 @@ export function annotateEssay(prose, entry, { author, build, alsoReads = [] }) {
     passage ? wide("PASSAGE QUOTED", passage) : "",
     row("SUBJECT", esc(author)),
     row("BUILD", String(build).padStart(2, "0")),
-    row("WORDS", entry.words ?? "—"),
     row("PARAGRAPHS", n),
     row("PLUTARCH", entry.pages?.length ? entry.pages.map((p) => "p." + esc(p)).join(", ") : "none cited"),
     row("EPISODES", entry.episodes?.length ? entry.episodes.map(esc).join("; ") : "none cited"),

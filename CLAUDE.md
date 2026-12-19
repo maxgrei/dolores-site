@@ -52,7 +52,7 @@ Signature interactions:
 2. **Starfield**: six member stars over a dark chasm. Hover shows the thread down to that member's
    builds. Stars drift straighter as more of their builds are posted.
 3. **Analysis Mode**: toggle (or type "analysis") turns 3D to wireframe and shows mono margin notes
-   on essays: Plutarch page refs, episodes, word count, sources.
+   on essays: Plutarch page refs, episodes, sources (never word counts).
 4. **The Sign (cursor)**: small gold light. On builds not yet posted it flares and refuses:
    "The sign turned you back."
 
@@ -85,7 +85,7 @@ All six setup steps are done and live on `origin`: foundation, strings hero, sta
 Analysis Mode, brand-check polish.
 - `data/site.js` — THE data file: `site` (course, professor, GSI Israa Khalifa, epigraph), `members`
   (id, name, alias, placeholder flag, photo, intro, reveries), `builds` 1–8 (status, due, team flag,
-  per-member `entries` with file, words, Plutarch `pages`, `sources`, `episodes`), `positions`, `sources`.
+  per-member `entries` with file, words (internal only: NO word count is ever rendered anywhere, Max's rule Dec 18), Plutarch `pages`, `sources`, `episodes`), `positions`, `sources`.
   A member with no entry for a build counts as locked.
 - `content/build-N/<member>.html` — essay text as HTML fragments, copied verbatim. Build 1 has kenna, max, mia;
   Build 2 has `team.html` (from the team's final PDF; its 57-entry bibliography is the "Build 2 bibliography" group in `sources`).
@@ -137,8 +137,8 @@ Analysis Mode, brand-check polish.
   Optional build `themeLink` links one theme word (Build 7: "Log" -> journals/index.html).
 - Build 8 = each member's full portfolio (`portfolio: true`, `renderPortfolio` in js/site.js): quality image + label +
   credit (also still on the host page) -> "COLLECTED WRITINGS // BUILDS 1, 3, 4 & 5 (BUILD 7)" (folded, jump list) ->
-  framed "BUILD 8 // NEW FOR THIS BUILD" Conclusion panel (surface, slate frame, Dolores-blue top rule, no gold) ->
-  "BUILD 7 x + CONCLUSION y = TOTAL z WORDS". Builds 2 and 6 are not repeated. On member pages the Build 8 row gives way
+  framed "BUILD 8 // NEW FOR THIS BUILD" Conclusion panel (surface, slate frame, Dolores-blue top rule, no gold).
+  Builds 2 and 6 are not repeated. On member pages the Build 8 row gives way
   to the Conclusion section directly after Build 7 (`#conclusion`, mono "BUILD 08"). Epigraph from `epigraph` in data. Max's text carries one
   edit he approved (the Dennett clause). Teammate quotes are wrapped `<a class="team-quote" data-voice="<id>" data-build="7">`
   (text unchanged): js links them to `members/<id>.html#build-7` and "Whose voice?" counts them under that teammate's name.

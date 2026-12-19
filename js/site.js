@@ -533,7 +533,7 @@ async function renderBuild() {
       return `<article class="essay" id="${a.id}" aria-labelledby="${solo ? "build-h" : a.id + "-h"}">${solo ? "" : `
         <h2 id="${a.id}-h"><a href="${a.id === "team" ? href("team/index.html") : memberHref(a.id)}">${esc(a.name)}</a></h2>`}
         ${e.status === "reached"
-          ? `<p class="essay-meta">${e.words ? e.words + " words" : ""}${e.pages?.length ? " · Plutarch pp. " + e.pages.join(", ") : ""}</p>${e.words > FOLD_WORDS
+          ? `${pagesMeta(e)}${e.words > FOLD_WORDS
             ? `<details class="session essay-fold"><summary>Read the essay</summary><nav class="essay-jump" aria-label="Sections of ${esc(a.name)}’s essay" hidden></nav><div class="prose" data-src="${esc(e.file)}"><p class="empty">Loading…</p></div></details>`
             : `<div class="prose" data-src="${esc(e.file)}"><p class="empty">Loading…</p></div>`}`
           : e.status === "posting" ? `<div class="sign-refusal"><p class="label">Being posted</p><p>This essay is on its way.</p></div>` : refusal()}
@@ -581,7 +581,6 @@ function afterBuild(main) {
    then a word total. Builds 2 and 6 (team) are not repeated. */
 async function renderPortfolio(b, head, main) {
   const prev = builds.find((x) => x.n === 7);
-  const meta = (e) => `<p class="essay-meta">${e.words ? e.words + " words" : ""}${e.pages?.length ? " · Plutarch pp. " + e.pages.join(", ") : ""}</p>`;
   main.innerHTML = head + `
     <nav aria-label="Portfolios in this build"><ul class="toc">${members.map((m) => entryFor(b, m.id).status === "reached"
       ? `<li><a href="#${m.id}">${esc(m.name)}</a></li>`
@@ -595,16 +594,15 @@ async function renderPortfolio(b, head, main) {
         ${m.qualityImage ? `<div class="pf-quality"><p class="label">${qualityLabel(m)}</p>${qualityPicture(m)}</div>` : ""}
         ${p.status === "reached" ? `<section class="pf-collected" aria-labelledby="${m.id}-b7">
           <p class="pf-divider label" id="${m.id}-b7">COLLECTED WRITINGS // BUILDS 1, 3, 4 &amp; 5 (BUILD 7)</p>
-          ${meta(p)}
+          ${pagesMeta(p)}
           <details class="session essay-fold"><summary>Read the collected writings</summary><nav class="essay-jump" aria-label="Sections of ${esc(m.name)}’s collected writings" hidden></nav><div class="prose" data-src="${esc(p.file)}" data-build="7"><p class="empty">Loading…</p></div></details>
         </section>` : ""}
         <section class="pf-conclusion" aria-labelledby="${m.id}-concl-h">
           <p class="pf-new label">BUILD 8 // NEW FOR THIS BUILD</p>
           <h2 id="${m.id}-concl-h">Conclusion</h2>
-          ${meta(e)}
+          ${pagesMeta(e)}
           <div class="prose" data-src="${esc(e.file)}" data-build="8"><p class="empty">Loading…</p></div>
         </section>
-        <p class="pf-total">BUILD 7 ${(p.words || 0).toLocaleString("en-US")} + CONCLUSION ${e.words.toLocaleString("en-US")} = TOTAL ${((p.words || 0) + e.words).toLocaleString("en-US")} WORDS</p>
       </article>`;
     }).join("")}`;
 
@@ -635,7 +633,9 @@ async function renderPortfolio(b, head, main) {
   afterBuild(main);
 }
 
-// Long essays (Build 7 runs ~3,700 words) are folded; once open, a mono jump list
+// essay meta line: Plutarch page refs only. Word counts (`words` in data) are internal and never rendered.
+const pagesMeta = (e) => e.pages?.length ? `<p class="essay-meta">Plutarch pp. ${e.pages.join(", ")}</p>` : "";
+// Long essays (Build 7) are folded; once open, a mono jump list
 // lists their section headings. Heading ids get the author prefix so six essays can share a page.
 const FOLD_WORDS = 2500;
 function sectionJump(prose, id) {
